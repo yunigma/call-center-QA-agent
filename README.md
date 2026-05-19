@@ -10,7 +10,7 @@ This demo project demonstrates a realistic conversational AI workflow for custom
 
 The system processes raw audio recordings and produces:
 
-<!-- * speaker-separated transcripts -->
+* speaker-separated transcripts
 * structured semantic analysis
 * sentiment detection
 * escalation recommendations
@@ -29,6 +29,10 @@ The goal is to simulate a lightweight production-oriented speech analytics pipel
 
 ```text
 Audio Call
+   ↓
+Speaker Diarization (pyannote.audio)
+   ↓
+Speaker-separated audio segments
    ↓
 ASR (Whisper)
    ↓
@@ -72,18 +76,14 @@ I’m sorry to hear that. Let me see what I can do.
 ## Repository Structure
 
 ```text
-smart-call-qa-agent/
+call-center-QA-agent/
 │
-├── app/
-│   ├── asr.py
-│   ├── diarization.py
-│   ├── llm.py
-│   ├── decision_engine.py
-│   ├── api.py
-│   └── utils.py
-│
-├── sample_audio/
-├── outputs/
+├── asr.py
+├── llm.py
+├── run_agent.py
+├── utils.py
+├── data/
+├── output/
 ├── requirements.txt
 └── README.md
 ```
@@ -115,5 +115,5 @@ HF_TOKEN=your_huggingface_token
 ## Running the Pipeline
 
 ```
-conda run -n env_name env KMP_DUPLICATE_LIB_OK=TRUE python run_agent.py path_to_audio
+conda run -n env_name env KMP_DUPLICATE_LIB_OK=TRUE python run_agent.py path_to_audio --diarize
 ```

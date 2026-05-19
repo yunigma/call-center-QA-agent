@@ -4,5 +4,7 @@
 pip install openai-whisper  # faster-whisper had the OMP conflict (ctranslate2 and PyTorch both bundle OpenMP)
 pip install transformers accelerate
 pip install python-dotenv
+pip install pyannote.audio
+pip install pydub
 # fastapi
 # pydantic

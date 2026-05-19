@@ -1,0 +1,66 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "transcript": "Thank you. Thank you so much for your kind title and the way to support me. How can I answer you today?",
+    "chunks": [
+      {
+        "summary": "The customer is trying to find out how to contact the company.",
+        "customer_intent": "They seek advice on reaching the company.",
+        "sentiment": "neutral",
+        "agent_quality_confidence": 0.4,
+        "transcript": "Thank you. Thank you so much for your kind title and the way to support me. How can I answer you today?"
+      }
+    ],
+    "decision": "NO_ACTION"
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "transcript": "Well, I had an issue with the delivery person yesterday that one of my items, it's the very first time that one of my items has... It's not the right one. Instead, I ordered the... The two space they gave me the contact lens cleaner. It's okay if I have a contact lens, but I'm not using one. So it just pissed me off. Anyways. I just want to, it was an order from Costco. It was my last order yesterday and... I don't want that same person. This is the first time that there's a wrong like you know order item in my order which which had happened. So I don't want this to happen again. So, will I be able to block that delivery person?",
+    "chunks": [
+      {
+        "summary": "The item was returned for a different reason than expected.",
+        "customer_intent": "frustrated",
+        "sentiment": "frustrated",
+        "confused": null,
+        "agent_quality_confidence": 0.5,
+        "transcript": "Well, I had an issue with the delivery person yesterday that one of my items, it's the very first time that one of my items has... It's not the right one. Instead, I ordered the... The two space they"
+      },
+      {
+        "summary": "customer returns old lenses",
+        "customer_intent": "return",
+        "sentiment": "frustrated",
+        "agent_quality_confidence": 0.8,
+        "transcript": "gave me the contact lens cleaner. It's okay if I have a contact lens, but I'm not using one. So it just pissed me off. Anyways. I just want to, it was an order from Costco. It was my last order"
+      },
+      {
+        "summary": "Refusal",
+        "customer_intent": "Refuse/Decline",
+        "sentiment": "Negative",
+        "agent_quality_confidence": 0.2,
+        "transcript": "yesterday and... I don't want that same person. This is the first time that there's a wrong like you know order item in my order which which had happened. So I don't want this to happen again. So,"
+      },
+      {
+        "summary": "Will the delivery person leave or not?",
+        "customer_intent": "Confusion",
+        "sentiment": "confused",
+        "agent_quality_confidence": 0.8,
+        "transcript": "will I be able to block that delivery person?"
+      }
+    ],
+    "decision": "ESCALATE_TO_SUPERVISOR"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "transcript": "That, I thank you so much for the information and I'm pretty sorry that you had this type of issue with this delivery that you didn't receive the item correctly.",
+    "chunks": [
+      {
+        "summary": "Thank you for your feedback and apologize for any inconvenience caused by the delivery error.",
+        "customer_intent": "Sorry",
+        "sentiment": "Frustrated",
+        "agent_quality_confidence": 0.7,
+        "transcript": "That, I thank you so much for the information and I'm pretty sorry that you had this type of issue with this delivery that you didn't receive the item correctly."
+      }
+    ],
+    "decision": "ESCALATE_TO_SUPERVISOR"
+  }
+]
