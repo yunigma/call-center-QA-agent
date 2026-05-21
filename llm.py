@@ -3,7 +3,12 @@
 
 import re
 import json
+import logging
 import os
+
+logger = logging.getLogger(__name__)
+
+EXPECTED_FIELDS = {"summary", "customer_intent", "sentiment", "agent_quality_confidence"}
 
 
 def _parse_json(raw):
@@ -14,6 +19,7 @@ def _parse_json(raw):
             return obj
         except json.JSONDecodeError:
             continue
+    logger.warning("LLM returned no parseable JSON. Raw output: %r", raw)
     return {}
 
 BACKEND = os.environ.get("LLM_BACKEND", "qwen")  # "claude", "groq", or "qwen"
@@ -76,6 +82,26 @@ def _run_qwen(prompt):
 
 
 # --- Shared ---
+from config import MAX_CHUNK_CHARS
+
+
+def split_transcript(text, max_chars=MAX_CHUNK_CHARS):
+    if len(text) <= max_chars:
+        return [text]
+    chunks, current, current_len = [], [], 0
+    for word in text.split():
+        word_len = len(word) + (1 if current else 0)
+        if current_len + word_len > max_chars:
+            chunks.append(" ".join(current))
+            current, current_len = [word], len(word)
+        else:
+            current.append(word)
+            current_len += word_len
+    if current:
+        chunks.append(" ".join(current))
+    return chunks
+
+
 def build_prompt(transcript):
     return f"""You are an AI assistant analyzing customer service calls.
 
@@ -93,7 +119,12 @@ Only return valid JSON, no extra text."""
 
 def run_llm(prompt):
     if BACKEND == "qwen":
-        return _run_qwen(prompt)
-    if BACKEND == "groq":
-        return _run_groq(prompt)
-    return _run_claude(prompt)
+        result = _run_qwen(prompt)
+    elif BACKEND == "groq":
+        result = _run_groq(prompt)
+    else:
+        result = _run_claude(prompt)
+    missing = EXPECTED_FIELDS - result.keys()
+    if missing:
+        logger.warning("LLM response missing fields: %s", missing)
+    return result

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import os
+from config import SEGMENTS_DIR
 
 
 def diarization(audio_path):
@@ -13,7 +14,7 @@ def diarization(audio_path):
     return diarization_result
 
 
-def extract_segments(audio_path, diarization_segs, output_dir=os.path.join("data", "segments")):
+def extract_segments(audio_path, diarization_segs, output_dir=SEGMENTS_DIR):
     from pydub import AudioSegment
     audio = AudioSegment.from_wav(audio_path)
 

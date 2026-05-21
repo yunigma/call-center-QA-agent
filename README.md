@@ -78,10 +78,14 @@ I’m sorry to hear that. Let me see what I can do.
 ```text
 call-center-QA-agent/
 │
-├── asr.py
-├── llm.py
-├── run_agent.py
-├── utils.py
+├── api.py  ← API endpoint
+├── asr.py  ← transcribe
+├── config.py
+├── decision.py  ← decision_layer, turn_decision
+├── diarization.py  ← diarization, extract_segments
+├── llm.py  ← backends
+├── pipeline.py  ← CallAnalysisPipeline class (analyze / analyze_diarized)
+├── run_agent.py  ← thin CLI entry point
 ├── data/
 ├── output/
 ├── requirements.txt
@@ -91,6 +95,11 @@ call-center-QA-agent/
 ---
 
 ## Installation
+
+```
+conda create -n env_name python=3.11
+conda activate env_name
+```
 
 ```bash
 git clone <repo-url>
@@ -114,6 +123,31 @@ HF_TOKEN=your_huggingface_token
 
 ## Running the Pipeline
 
+With CLI
+
 ```
+# Non-diarized
+conda run -n env_name env KMP_DUPLICATE_LIB_OK=TRUE python run_agent.py path_to_audio
+
+# Diarized
 conda run -n env_name env KMP_DUPLICATE_LIB_OK=TRUE python run_agent.py path_to_audio --diarize
+```
+
+With a simple API
+
+To test from the command line:
+
+```
+# Non-diarized
+curl -X POST http://localhost:8000/analyze \
+   -F "file=@data/customer_call_02_angry.wav" 
+
+# Diarized
+curl -X POST http://localhost:8000/analyze/diarized \
+   -F "file=@data/ubereats_dialogue_01.wav"
+```
+
+To run the server:
+```
+  conda run -n env_name env KMP_DUPLICATE_LIB_OK=TRUE uvicorn api:app --host 0.0.0.0 --port 8000 2>&1 & sleep 6 && curl -s http://localhost:8000/openapi.json
 ```
